@@ -124,9 +124,8 @@ fig4_counts_file       <- "gene_counts.txt"        # HTSeq count filename inside
 fig4_ref_condition     <- "Scramble-U"             # reference level for DESeq2
 fig4_min_counts        <- 10                       # min counts per gene per sample
 fig4_min_samples       <- 3                        # min samples satisfying fig4_min_counts
-fig4_gene_site_map_file <- "refseq_gene_site_map.csv"  # pre-built map in ref_dir
-                                                        # cols: transcript_id, gene_name,
-                                                        #       miRNA_site_category, miRNA_site_simple
+fig4_gene_site_map_file <- "mir3068_targetscan.csv"  # RefSeq transcript ID → gene name + miR-3068 TargetScan site category
+                                                      # cols: transcript_id, gene_name, miRNA_site_category, miRNA_site_simple
 # Named list of comparisons: label → DESeq2 contrast vector c(factor, numerator, denominator)
 fig4_comparisons <- list(
   "miR-3068-U vs Scramble-U"  = c("sampleCondition", "miR3068-U",   "Scramble-U"),

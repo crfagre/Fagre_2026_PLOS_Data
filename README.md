@@ -200,7 +200,7 @@ Uses `mirna_pileup_folder` and `samples.csv`. Produces a faceted plot with one p
 | `fig4_ref_condition` | `"Scramble-Y"` | Reference level for DESeq2 (passed to `relevel()`) |
 | `fig4_min_counts` | `10` | Minimum counts per gene per sample for the row-filter |
 | `fig4_min_samples` | `3` | Minimum number of samples satisfying `fig4_min_counts` |
-| `fig4_gene_site_map_file` | `"refseq_gene_site_map.csv"` | Annotation map in `ref_dir` linking RefSeq transcript IDs to gene names and TargetScan miR-3068 site categories; must have columns `transcript_id`, `gene_name`, `miRNA_site_category`, `miRNA_site_simple`. |
+| `fig4_gene_site_map_file` | `"mir3068_targetscan.csv"` | Annotation map in `ref_dir` linking RefSeq transcript IDs to gene names and TargetScan miR-3068 site categories; must have columns `transcript_id`, `gene_name`, `miRNA_site_category`, `miRNA_site_simple`. |
 | `fig4_comparisons` | see config | Named list: label → DESeq2 contrast vector `c(factor, numerator, denominator)`. Each entry produces one set of output files. |
 
 KS tests vs "None" and summary statistics are printed and exported per comparison.
