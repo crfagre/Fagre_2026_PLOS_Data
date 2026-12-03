@@ -10,6 +10,10 @@ trf_hs/
 refs/
 figures/
 
+# Large alignment and reference files — deposited separately on Zenodo/figshare
+*.bam
+*.bai
+
 # R session files
 .RData
 .Rhistory

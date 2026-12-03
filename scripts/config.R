@@ -36,7 +36,7 @@ sample_order <- c("Cerebellum", "Lung", "Liver")
 
 # --- Reference files (filenames only; looked up in ref_dir) ------------------
 sprinzl_lookup_file  <- "sprinzl_lookup.csv"
-fasta_file           <- "hg38-mature-tRNAs_clean.fa"
+hs_mature_tRNA       <- "hg38-mature-tRNAs_clean.fa"  # full-length human mature tRNA reference (hg38); used by call_sites.R
 hs_modomics_tsv      <- "/Users/christianfagre/Yale University/Gilbert Lab/Data/CF092/refs/hs_modomics_tRNA_alignment.tsv"  # Sprinzl coordinate map
 hs_mirna_annot_path  <- "/Users/christianfagre/Yale University/Gilbert Lab/Data/CF092/ncrna/WT_1_NT_annotated.csv"  # miRNA ENST whitelist (gene_biotype == "miRNA")
 bacs_sites_file     <- "BACS_sites.csv"
