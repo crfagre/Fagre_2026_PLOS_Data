@@ -40,7 +40,7 @@ if (use_sprinzl) {
                             show_col_types = FALSE) %>%
     mutate(start = local_pos - 1) %>% select(ref, start, sprinzl_pos)
 
-  fasta_raw <- tibble(line = readLines(file.path(ref_dir, fasta_file))) %>%
+  fasta_raw <- tibble(line = readLines(file.path(ref_dir, hs_mature_tRNA))) %>%
     mutate(is_header = str_starts(line, ">"),
            trna_id   = if_else(is_header, str_remove(line, ">"), NA_character_)) %>%
     fill(trna_id, .direction = "down") %>% filter(!is_header) %>%

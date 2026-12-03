@@ -83,18 +83,21 @@ Pseudouridine sites are called with 'call_sites.R'
 
 | Parameter | Description |
 |-----------|-------------|
-| `samples_csv` | Filename of a CSV with a header row and three columns: `Sample` (file base name), `Treatment` (`NT` or anything else for bisulfite), `Group` (tissue / condition label). Must exist inside `data_dir` (not inside `pileup_dir`, since the same sheet applies to all RNA classes). |
+| `samples_csv` | Sample sheet with columns: `Sample` (file base name), `Treatment` (`NT` or 'BS'), `Group` (tissue / condition group). See example sheet |
 
-The `Group` column groups replicates and is what `target_group` / `heatmap_tissue` match against.
-
-### Reference files
+### Reference files (/refs)
 
 | Parameter | Description |
 |-----------|-------------|
-| `sprinzl_lookup_file` | CSV mapping `ref`, `local_pos` → `sprinzl_pos` |
-| `fasta_file` | FASTA of mature tRNA sequences, used to compute mature-tRNA positions |
-| `bacs_sites_file` | BACS orthogonal Ψ-site table (CSV with columns `name`, `pos`) |
+| `sprinzl_lookup_file` | CSV mapping absolute tRNA reference positions to common annotated tRNA positions (e.g. U55, U13) |
+| `hs_mature_tRNA` | FASTA of full-length human mature tRNA sequences (hg38); used by `call_sites.R` for Sprinzl coordinate mapping |
+| `trf_hs_fasta_file` | FASTA of human tRNA-derived fragment (tRF) sequences (hg38); used by `fig3B_trf_deletion_scatter.R` |
+| `trf_mm_fasta_file` | FASTA of mouse tRNA-derived fragment (tRF) sequences (mm39); defined in config for future use |
+| `bacs_sites_file` | List of tRNA Ψ sites identified by BACS method [PMID: 39349603] |
 | `trna_lookup_file` | CSV mapping `original_id` → `simplified_ref` for tRF fragments |
+| `fig4_gene_site_map_file` | Pre-built map of RefSeq transcript IDs → gene names → TargetScan miR-3068 site category; used by Fig 4B/C and Fig S5 |
+
+> **Note:** `Mus_musculus.GRCm39.ncrna.fa` (mouse ncRNA reference used for alignment) is not tracked in this repository due to file size. It is deposited separately on Zenodo/figshare.
 
 All reference files are looked up in `ref_dir`.
 
