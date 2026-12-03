@@ -1,5 +1,5 @@
-# Large data directories — deposited separately on Zenodo/figshare
-data/
+# Large data directories
+
 ncrna/
 ncrna_mm/
 ncrna_hs/
@@ -7,12 +7,12 @@ sample_data/
 deseq/
 trf_mm/
 trf_hs/
-refs/
 figures/
 
-# Large alignment and reference files — deposited separately on Zenodo/figshare
+# Large alignment and reference files
 *.bam
 *.bai
+refs/Mus_musculus.GRCm39.ncrna.fa
 
 # R session files
 .RData
