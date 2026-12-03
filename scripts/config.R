@@ -36,7 +36,7 @@ sample_order <- c("Cerebellum", "Lung", "Liver")
 
 # --- Reference files (filenames only; looked up in ref_dir) ------------------
 sprinzl_lookup_file  <- "sprinzl_lookup.csv"
-hs_mature_tRNA       <- "hg38-mature-tRNAs_clean.fa"  # full-length human mature tRNA reference (hg38); used by call_sites.R
+hs_mature_tRNA       <- "hg38-mature-tRNAs_clean.fa"  # full-length human mature tRNA sequences (hg38)
 hs_modomics_tsv      <- "/Users/christianfagre/Yale University/Gilbert Lab/Data/CF092/refs/hs_modomics_tRNA_alignment.tsv"  # Sprinzl coordinate map
 hs_mirna_annot_path  <- "/Users/christianfagre/Yale University/Gilbert Lab/Data/CF092/ncrna/WT_1_NT_annotated.csv"  # miRNA ENST whitelist (gene_biotype == "miRNA")
 bacs_sites_file     <- "BACS_sites.csv"
@@ -50,17 +50,17 @@ BS_min_del <- 0.10   # min deletion rate in bisulfite to call a site (all replic
 min_depth  <- 50     # minimum read depth at a position (NT samples)
 
 # --- Coordinate output for site calls ----------------------------------------
-# TRUE:  map to Sprinzl + mature tRNA positions (requires fasta_file; fig1 mode)
-# FALSE: use local 1-based position only (fig2 mode)
+# TRUE:  map to Sprinzl + mature tRNA positions (requires hs_mature_tRNA)
+# FALSE: use local 1-based position only
 use_sprinzl <- FALSE
 
 # --- BACS orthogonal check ---------------------------------------------------
-# TRUE: add Orthogonal_Match column (fig1 mode); FALSE: skip (fig2 mode)
+# TRUE: add Orthogonal_Match column; FALSE: skip
 use_bacs <- FALSE
 
 # --- tRF summary: simplified_ref computation --------------------------------
-# TRUE:  use trna_lookup.csv (pre-computed mapping; fig1 mode)
-# FALSE: use clean_labels() regex function (fig2 mode)
+# TRUE:  use trna_lookup.csv to simplify tRF reference names
+# FALSE: use clean_labels() regex function
 use_trna_lookup <- FALSE
 
 source("helpers.R")
@@ -105,10 +105,9 @@ fig3a_bs_counts_file <- "../CF092/CF092-13_counts.txt"  # bisulfite count table
 fig3a_cpm_threshold  <- 100          # CPM threshold for quadrant highlight
 
 # --- Figure 3B: miRNA deletion rate scatter (HepG2) -------------------------
-# Uses ncrna_hs_dir and samples_hs_csv
 fig3b_tissue       <- NULL   # NULL = use all samples in samples_hs.csv
-fig3b_min_depth    <- 20     # CF092/scripts/R_plots_pileup_ncrna.R: MIN_DEPTH
-fig3b_repro_del_min <- 0.2   # CF092/scripts/R_plots_pileup_ncrna.R: REPRO_DEL_MIN
+fig3b_min_depth    <- 20     # min read depth per position
+fig3b_repro_del_min <- 0.2   # min bisulfite deletion rate to flag a reproducible site
 
 # --- Figure 3D: miRNA expression heatmap across mouse tissues (idxstats) -----
 fig3d_idxstats_file <- "idxstats.txt"   # per-sample idxstats file (mmu- miRNA names)
@@ -117,7 +116,7 @@ fig3d_cpm_filter    <- 200              # min total CPM across samples (rowSums 
 # --- Figure 3E: miRNA deletion rate scatter, mouse tissues ------------------
 # Groups (Group column values in samples_mm.csv) to include; order = facet order
 fig3d_groups        <- c("Liver", "Lung", "Cerebellum")
-fig3e_repro_del_min <- 0.2    # CF112/scripts/R_plots_pileup_ncrna.R: RBS_DEL_MIN
+fig3e_repro_del_min <- 0.2    # min bisulfite deletion rate to flag a reproducible site
 
 # --- Figure 4B/C: DESeq2 pipeline → CDF of Log2FC binned by TargetScan site type
 fig4_conditions_file   <- "Conditions.txt"         # sample sheet in deseq_data_dir (cols: ID, Sample)

@@ -92,12 +92,12 @@ Pseudouridine sites are called with 'call_sites.R'
 | `sprinzl_lookup_file` | CSV mapping absolute tRNA reference positions to common annotated tRNA positions (e.g. U55, U13) |
 | `hs_mature_tRNA` | FASTA of full-length human mature tRNA sequences (hg38); used by `call_sites.R` for Sprinzl coordinate mapping |
 | `trf_hs_fasta_file` | FASTA of human tRNA-derived fragment (tRF) sequences (hg38); used by `fig3B_trf_deletion_scatter.R` |
-| `trf_mm_fasta_file` | FASTA of mouse tRNA-derived fragment (tRF) sequences (mm39); defined in config for future use |
+| `trf_mm_fasta_file` | FASTA of mouse tRNA-derived fragment (tRF) sequences (mm39) |
 | `bacs_sites_file` | List of tRNA Ψ sites identified by BACS method [PMID: 39349603] |
 | `trna_lookup_file` | CSV mapping `original_id` → `simplified_ref` for tRF fragments |
 | `fig4_gene_site_map_file` | Pre-built map of RefSeq transcript IDs → gene names → TargetScan miR-3068 site category; used by Fig 4B/C and Fig S5 |
 
-> **Note:** `Mus_musculus.GRCm39.ncrna.fa` (mouse ncRNA reference used for alignment) is not tracked in this repository due to file size. It is deposited separately on Zenodo/figshare.
+> **Note:** `Mus_musculus.GRCm39.ncrna.fa` (mouse ncRNA reference used for alignment) is not included in this repository due to file size. It is available from Ensembl (GRCm39).
 
 All reference files are looked up in `ref_dir`.
 
@@ -200,10 +200,10 @@ Uses `mirna_pileup_folder` and `samples.csv`. Produces a faceted plot with one p
 | `fig4_ref_condition` | `"Scramble-Y"` | Reference level for DESeq2 (passed to `relevel()`) |
 | `fig4_min_counts` | `10` | Minimum counts per gene per sample for the row-filter |
 | `fig4_min_samples` | `3` | Minimum number of samples satisfying `fig4_min_counts` |
-| `fig4_gene_site_map_file` | `"refseq_gene_site_map.csv"` | Pre-built annotation map in `ref_dir`; must have columns `transcript_id`, `gene_name`, `miRNA_site_category`, `miRNA_site_simple`. Build once from biomaRt + TargetScan and save — avoids repeated API calls. |
+| `fig4_gene_site_map_file` | `"refseq_gene_site_map.csv"` | Annotation map in `ref_dir` linking RefSeq transcript IDs to gene names and TargetScan miR-3068 site categories; must have columns `transcript_id`, `gene_name`, `miRNA_site_category`, `miRNA_site_simple`. |
 | `fig4_comparisons` | see config | Named list: label → DESeq2 contrast vector `c(factor, numerator, denominator)`. Each entry produces one set of output files. |
 
-Site annotation is loaded from the pre-built map, not queried at run time. KS tests vs "None" and summary statistics are printed and exported per comparison. DESeq2 runs once and is reused for all comparisons.
+KS tests vs "None" and summary statistics are printed and exported per comparison.
 
 ---
 
